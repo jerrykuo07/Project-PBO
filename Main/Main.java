@@ -1,4 +1,10 @@
+package Main;
 import java.util.Scanner;
+
+import Model.Pet;
+import Model.Kucing;
+import Model.Anjing;
+import Util.Function;
 
 public class Main {
 

@@ -1,9 +1,12 @@
+package Util;
 import java.util.Random;
 import java.util.Scanner;
 
+import Model.Pet;
+
 public class Function {
 
-    static void hitungMakan(Pet pet) {
+    public static void hitungMakan(Pet pet) {
         String lapar = "";
         if (pet.getTingkatKenyang() > 80) lapar = "Sangat Kenyang";
         else if (pet.getTingkatKenyang() > 60) lapar = "Kenyang";
@@ -15,7 +18,7 @@ public class Function {
         System.out.printf(printTab() + ": %d (%s)\n", "Tingkat Kelaparan", pet.getTingkatKenyang(), lapar);
     }
 
-    static void hitungEnergi(Pet pet) {
+    public static void hitungEnergi(Pet pet) {
         String energi = "";
         if (pet.getTingkatEnergi() > 80) energi = "Sangat Bertenaga";
         else if (pet.getTingkatEnergi() > 60) energi = "Bertenaga";
@@ -27,7 +30,7 @@ public class Function {
         System.out.printf(printTab() + ": %d (%s)\n", "Tingkat Energi", pet.getTingkatEnergi(), energi);
     }
 
-    static void hitungKebahagiaan(Pet pet) {
+    public static void hitungKebahagiaan(Pet pet) {
         String bahagia = "";
         if (pet.getTingkatKebahagiaan() > 80) bahagia = "Sangat Bahagia";
         else if (pet.getTingkatKebahagiaan() > 60) bahagia = "Bahagia";
@@ -39,7 +42,7 @@ public class Function {
         System.out.printf(printTab() + ": %d (%s)\n", "Tingkat Kebahagiaan", pet.getTingkatKebahagiaan(), bahagia);
     }
 
-    static void hitungUmur(Pet pet) {
+    public static void hitungUmur(Pet pet) {
         String kategoriUmur = "";
         if (pet.getUmur() > 50) kategoriUmur = "Sangat Tua";
         else if (pet.getUmur() > 30) kategoriUmur = "Lansia";
@@ -51,7 +54,7 @@ public class Function {
         System.out.printf(printTab() + ": %d hari (%s)\n", "Kategori Umur", pet.getUmur(), kategoriUmur);
     }
 
-    static void menuBermain(Scanner input, Pet pet) {
+    public static void menuBermain(Scanner input, Pet pet) {
         Random rand = new Random();
         boolean inMenuBermain = true;
 
@@ -165,7 +168,7 @@ public class Function {
         }
     }
 
-    static void menuIstirahat(Scanner input, Pet pet) {
+    public static void menuIstirahat(Scanner input, Pet pet) {
         boolean inMenuIstirahat = true;
 
         while (inMenuIstirahat) {
@@ -226,7 +229,7 @@ public class Function {
         }
     }
 
-    static void menuMakanan(Scanner input, Pet pet) {
+    public static void menuMakanan(Scanner input, Pet pet) {
         String[] kategoriMakanan = {"Makanan Utama", "Camilan"};
         int[][] penambahKenyang = {{15, 30, 50}, {10, 5, 20}};
         int[][] harga = {{10, 15, 20}, {5, 3, 15}};
@@ -305,16 +308,16 @@ public class Function {
         }
     }
 
-    static void printGold(Pet pet) {
+    public static void printGold(Pet pet) {
         System.out.printf(printTab() + ": %d gold\n", "Total Gold", pet.getGold());
     }
 
-    static String printTab() {
+    public static String printTab() {
         int lebar = 30;
         return "%-" + lebar + "s";
     }
 
-    static void printMenu() {
+    public static void printMenu() {
         String[] menu = {
             "Biodata",
             "Pemberian Makanan",
@@ -329,7 +332,7 @@ public class Function {
         System.out.print("Masukan Inputan: ");
     }
 
-    static void printTipeHewan() {
+    public static void printTipeHewan() {
         String[] tipe = {
             "Kucing",
             "Anjing"
